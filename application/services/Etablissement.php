@@ -98,7 +98,7 @@ class Service_Etablissement implements Service_Interface_Etablissement
                     if($informations->PERIODICITE_ETABLISSEMENTINFORMATIONS != 0) {
                         $tmp_date = new Zend_Date($tmp_date->get( Zend_Date::WEEKDAY." ".Zend_Date::DAY_SHORT." ".Zend_Date::MONTH_NAME_SHORT." ".Zend_Date::YEAR ), Zend_Date::DATES);
                         $tmp_date->add($informations->PERIODICITE_ETABLISSEMENTINFORMATIONS, Zend_Date::MONTH);
-                        $next_visite =  $tmp_date->get(Zend_Date::MONTH_NAME." ".Zend_Date::YEAR );
+                        $next_visite =  $tmp_date->get(Zend_Date::MONTH_NAME." ".Zend_Date::YEAR,'fr');
                     }    
                 } else {
                     $last_visite = null;

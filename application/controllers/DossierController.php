@@ -2160,9 +2160,9 @@ class DossierController extends Zend_Controller_Action
                 $this->view->idDateVisiteAffect = $ue['ID_DATECOMMISSION'];
             }
             if ($nbDateDecompte > 1) {
-                $listeDateInput .= $date->get(Zend_Date::DAY_SHORT." ".Zend_Date::MONTH_NAME." ".Zend_Date::YEAR).", ";
+                $listeDateInput .= $date->get(Zend_Date::DAY_SHORT." ".Zend_Date::MONTH_NAME." ".Zend_Date::YEAR,'fr').", ";
             } elseif (1 == $nbDateDecompte) {
-                $listeDateInput .= $date->get(Zend_Date::DAY_SHORT." ".Zend_Date::MONTH_NAME." ".Zend_Date::YEAR);
+                $listeDateInput .= $date->get(Zend_Date::DAY_SHORT." ".Zend_Date::MONTH_NAME." ".Zend_Date::YEAR,'fr');
             }
             $listeHeureInput[] = substr($ue['HEUREDEB_COMMISSION'], 0, 5). ' à ' .substr($ue['HEUREFIN_COMMISSION'], 0, 5);
 
@@ -2296,28 +2296,28 @@ class DossierController extends Zend_Controller_Action
         //Conversion de la date de dépot en mairie pour l'afficher
         if ($this->view->infosDossier['DATEMAIRIE_DOSSIER'] != '') {
             $date = new Zend_Date($this->view->infosDossier['DATEMAIRIE_DOSSIER'], Zend_Date::DATES);
-            $this->view->DATEMAIRIE = $date->get(Zend_Date::DAY_SHORT." ".Zend_Date::MONTH_NAME." ".Zend_Date::YEAR);
+            $this->view->DATEMAIRIE = $date->get(Zend_Date::DAY_SHORT." ".Zend_Date::MONTH_NAME." ".Zend_Date::YEAR,'fr');
         }
         //Conversion de la date de dépot en secrétariat pour l'afficher
         if ($this->view->infosDossier['DATESECRETARIAT_DOSSIER'] != '') {
             $date = new Zend_Date($this->view->infosDossier['DATESECRETARIAT_DOSSIER'], Zend_Date::DATES);
-            $this->view->DATESECRETARIAT = $date->get(Zend_Date::DAY_SHORT." ".Zend_Date::MONTH_NAME." ".Zend_Date::YEAR);
+            $this->view->DATESECRETARIAT = $date->get(Zend_Date::DAY_SHORT." ".Zend_Date::MONTH_NAME." ".Zend_Date::YEAR,'fr');
         }
         //Conversion de la date de réception SDIS
         if ($this->view->infosDossier['DATEINSERT_DOSSIER'] != '') {
             $date = new Zend_Date($this->view->infosDossier['DATEINSERT_DOSSIER'], Zend_Date::DATES);
-            $this->view->DATEINSERTDOSSIER = $date->get(Zend_Date::DAY_SHORT." ".Zend_Date::MONTH_NAME." ".Zend_Date::YEAR);
+            $this->view->DATEINSERTDOSSIER = $date->get(Zend_Date::DAY_SHORT." ".Zend_Date::MONTH_NAME." ".Zend_Date::YEAR,'fr');
         }
         //Conversion de la date de création du dossier
         if ($this->view->infosDossier['DATESDIS_DOSSIER'] != '') {
             $date = new Zend_Date($this->view->infosDossier['DATESDIS_DOSSIER'], Zend_Date::DATES);
-            $this->view->DATESDIS = $date->get(Zend_Date::DAY_SHORT." ".Zend_Date::MONTH_NAME." ".Zend_Date::YEAR);
+            $this->view->DATESDIS = $date->get(Zend_Date::DAY_SHORT." ".Zend_Date::MONTH_NAME." ".Zend_Date::YEAR,'fr');
         }
 
         //date rvrat et attestation solidité et MO
         if($this->view->infosDossier['DATERVRAT_DOSSIER'] != '' && isset($this->view->infosDossier['DATERVRAT_DOSSIER'])){
             $dateComm = new Zend_Date($this->view->infosDossier['DATERVRAT_DOSSIER'], Zend_Date::DATES);
-            $this->view->dateRvrat = $dateComm->get(Zend_Date::DAY_SHORT." ".Zend_Date::MONTH_NAME." ".Zend_Date::YEAR);
+            $this->view->dateRvrat = $dateComm->get(Zend_Date::DAY_SHORT." ".Zend_Date::MONTH_NAME." ".Zend_Date::YEAR,'fr');
         }else{
             $this->view->dateRvrat = "Indisponible";
         }
@@ -2325,7 +2325,7 @@ class DossierController extends Zend_Controller_Action
         //date levée prescriptions
         if($this->view->infosDossier['DELAIPRESC_DOSSIER'] != '' && isset($this->view->infosDossier['DELAIPRESC_DOSSIER'])){
             $dateComm = new Zend_Date($this->view->infosDossier['DELAIPRESC_DOSSIER'], Zend_Date::DATES);
-            $this->view->dateDelaipresc = $dateComm->get(Zend_Date::DAY_SHORT." ".Zend_Date::MONTH_NAME." ".Zend_Date::YEAR);
+            $this->view->dateDelaipresc = $dateComm->get(Zend_Date::DAY_SHORT." ".Zend_Date::MONTH_NAME." ".Zend_Date::YEAR,'fr');
         }else{
             $this->view->dateDelaipresc = "Pas de date";
         }
@@ -2365,7 +2365,7 @@ class DossierController extends Zend_Controller_Action
 
             if ($dateLastVP) {
                 $ZendDateLastVP = new Zend_Date($dateLastVP['DATEVISITE_DOSSIER'], Zend_Date::DATES);
-                $this->view->dateLastVP = $ZendDateLastVP->get(Zend_Date::DAY." ".Zend_Date::MONTH_NAME." ".Zend_Date::YEAR);
+                $this->view->dateLastVP = $ZendDateLastVP->get(Zend_Date::DAY." ".Zend_Date::MONTH_NAME." ".Zend_Date::YEAR,'fr');
                 $avisLastVP =  $DBdossier->getAvisDossier($dateLastVP['ID_DOSSIER']);
                 $this->view->avisLastVP = $avisLastVP['LIBELLE_AVIS'];
             } else {

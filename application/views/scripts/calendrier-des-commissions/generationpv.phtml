@@ -134,7 +134,7 @@ foreach($this->membresFiles as $val => $membre){
 						addChamp($dossInfos,'natureDossier', $dossierInfos["LIBELLE_DOSSIERNATURE"]);
 
 						$dateComm = new Zend_Date($this->dateComm);
-						addChamp($dossInfos,'dateCommission', $dateComm->get(Zend_Date::DAY." ".Zend_Date::MONTH_NAME." ".Zend_Date::YEAR));
+						addChamp($dossInfos,'dateCommission', $dateComm->get(Zend_Date::DAY." ".Zend_Date::MONTH_NAME." ".Zend_Date::YEAR,'fr'));
 
 						if(isset($dossierInfos["DATEVISITE_DOSSIER"]) && $dossierInfos["DATEVISITE_DOSSIER"] != NULL){
 							$dateVisite = new Zend_Date($dossierInfos["DATEVISITE_DOSSIER"]);
@@ -143,7 +143,7 @@ foreach($this->membresFiles as $val => $membre){
 						}
 
 						if(isset($dateVisite) && $dateVisite != ""){
-							addChamp($dossInfos,'dateVisite', $dateVisite->get(Zend_Date::DAY." ".Zend_Date::MONTH_NAME." ".Zend_Date::YEAR));
+							addChamp($dossInfos,'dateVisite', $dateVisite->get(Zend_Date::DAY." ".Zend_Date::MONTH_NAME." ".Zend_Date::YEAR,'fr'));
 						}else{
 							addChamp($dossInfos,'dateVisite', "");
 						}

@@ -53,12 +53,12 @@ if($this->infosDossier['DATEVISITE_DOSSIER']){
 
 //Date de génération du rapport
 $dateGen = new Zend_Date(Zend_Date::DATES);
-$dateGen = $dateGen->get(Zend_Date::DAY." ".Zend_Date::MONTH_NAME." ".Zend_Date::YEAR);
+$dateGen = $dateGen->get(Zend_Date::DAY." ".Zend_Date::MONTH_NAME." ".Zend_Date::YEAR,'fr');
 addChamp($odf, 'dateGeneration',$dateGen);
 
 if($this->infosDossier['DATECOMM_DOSSIER']){
     $date = new Zend_Date($this->infosDossier['DATECOMM_DOSSIER'], Zend_Date::DATES);
-    $date = $date->get(Zend_Date::DAY." ".Zend_Date::MONTH_NAME." ".Zend_Date::YEAR);
+    $date = $date->get(Zend_Date::DAY." ".Zend_Date::MONTH_NAME." ".Zend_Date::YEAR,'fr');
     addChamp($odf, 'dateComm',$date);
 }else{
     addChamp($odf, 'dateComm',"");
@@ -66,7 +66,7 @@ if($this->infosDossier['DATECOMM_DOSSIER']){
 
 if($this->infosDossier['DATEINCOMPLET_DOSSIER']){
     $date = new Zend_Date($this->infosDossier['DATEINCOMPLET_DOSSIER'], Zend_Date::DATES);
-    $date = $date->get(Zend_Date::DAY." ".Zend_Date::MONTH_NAME." ".Zend_Date::YEAR);
+    $date = $date->get(Zend_Date::DAY." ".Zend_Date::MONTH_NAME." ".Zend_Date::YEAR,'fr');
     addChamp($odf, 'dateIncomplet',$date);
 }else{
     addChamp($odf, 'dateIncomplet',"");
